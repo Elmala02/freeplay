@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { Game, SortOrder } from "@/types/game";
 import { toTimestamp } from "@/lib/utils";
 import GameGrid from "./GameGrid";
+import { Input } from "@/components/ui/Input";
 
 // ─────────────────────────────────────────────
 // GameFilters — barra de búsqueda + filtros de género y orden
@@ -43,47 +44,63 @@ export default function GameFilters({ games }: Props) {
     });
   }, [games, query, genre, sort]);
 
-  const inputBase =
-    "px-3 py-2 rounded border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 text-black dark:text-white";
+  const selectBase =
+    "flex h-11 w-full rounded-xl border border-border bg-background/50 px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 backdrop-blur-sm transition-all duration-200 focus:bg-background appearance-none cursor-pointer";
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       {/* Controles de filtrado */}
-      <div className="flex flex-col sm:flex-row gap-4 items-center">
-        <input
-          type="text"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder="Buscar por nombre…"
-          className={`w-full sm:w-1/2 ${inputBase}`}
-        />
+      <div className="flex flex-col md:flex-row gap-4 items-center bg-card/30 p-4 rounded-2xl backdrop-blur-md border border-border/50 shadow-sm">
+        <div className="relative w-full md:flex-[2]">
+          <Input
+            type="text"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Buscar por nombre o palabra clave..."
+            className="pl-4"
+          />
+        </div>
 
-        <select
-          value={genre}
-          onChange={(e) => setGenre(e.target.value)}
-          className={`w-full sm:w-1/4 ${inputBase}`}
-        >
-          {genres.map((g) => (
-            <option key={g} value={g}>
-              {g === "all" ? "Todos los géneros" : g}
-            </option>
-          ))}
-        </select>
+        <div className="flex gap-4 w-full md:flex-1">
+          <div className="relative w-full">
+            <select
+              value={genre}
+              onChange={(e) => setGenre(e.target.value)}
+              className={selectBase}
+            >
+              {genres.map((g) => (
+                <option key={g} value={g}>
+                  {g === "all" ? "Género: Todos" : g}
+                </option>
+              ))}
+            </select>
+            <div className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-muted-foreground">
+              <span className="text-xs">▼</span>
+            </div>
+          </div>
 
-        <select
-          value={sort}
-          onChange={(e) =>
-            setSort(e.target.value === "oldest" ? "oldest" : "recent")
-          }
-          className={`w-full sm:w-1/4 ${inputBase}`}
-        >
-          <option value="recent">Más reciente primero</option>
-          <option value="oldest">Más antiguo primero</option>
-        </select>
+          <div className="relative w-full">
+            <select
+              value={sort}
+              onChange={(e) =>
+                setSort(e.target.value === "oldest" ? "oldest" : "recent")
+              }
+              className={selectBase}
+            >
+              <option value="recent">Nuevos primero</option>
+              <option value="oldest">Antiguos primero</option>
+            </select>
+            <div className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-muted-foreground">
+              <span className="text-xs">▼</span>
+            </div>
+          </div>
+        </div>
       </div>
 
       {/* Grilla de resultados */}
-      <GameGrid games={filtered} />
+      <div className="min-h-[400px]">
+        <GameGrid games={filtered} />
+      </div>
     </div>
   );
 }

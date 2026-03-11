@@ -8,8 +8,8 @@ import type { Metadata } from "next";
 // ─────────────────────────────────────────────
 
 export const metadata: Metadata = {
-  title: "Catálogo de Juegos",
-  description: "Busca y filtra entre cientos de juegos gratuitos.",
+  title: "Catálogo de Juegos | FreePlay",
+  description: "Busca y filtra entre cientos de juegos gratuitos. La base de datos definitiva de juegos gratis para PC y navegador.",
 };
 
 // ─────────────────────────────────────────────
@@ -26,11 +26,21 @@ interface Props {
 export default async function GamesPage({ searchParams }: Props) {
   const { platform, category } = await searchParams;
 
+  // Los datos se obtienen en el servidor (Server Component) para mejor SEO y rendimiento
   const games: Game[] = await getGames(platform, category);
 
   return (
-    <div className="p-8">
-      <h1 className="text-3xl font-bold mb-6">Catálogo de Juegos</h1>
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div className="mb-12 space-y-4">
+        <h1 className="text-4xl md:text-5xl font-black tracking-tight text-foreground">
+          Catálogo <span className="text-primary">Completo</span>
+        </h1>
+        <p className="text-lg text-muted-foreground max-w-2xl">
+          Explora nuestra colección curada de juegos gratuitos de alta calidad.
+          Filtra por género o plataforma para encontrar tu próximo favorito.
+        </p>
+      </div>
+
       <GameFilters games={games} />
     </div>
   );
